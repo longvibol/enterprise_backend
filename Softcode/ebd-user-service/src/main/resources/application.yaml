@@ -1,6 +1,16 @@
 spring:
   application:
     name: user-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:7072}
+    consumer:
+      group-id: user-service-registration
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
 
   r2dbc:
     url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5436}/${DB_NAME:platform_user}
@@ -21,7 +31,7 @@ spring:
           user-service-provisioning:
             provider: provisioning-keycloak
             client-id: ${PROVISIONING_CLIENT_ID:user-service-provisioning}
-            client-secret: ${PROVISIONING_CLIENT_SECRET:CCgs0Y7QuvT58N6I2v6e0fHtUDNLm9ld}
+            client-secret: ${PROVISIONING_CLIENT_SECRET:swOEo6mgGZ0W1eyHfjOzZRKZeCXVQtyb}
             authorization-grant-type: client_credentials
         provider:
           provisioning-keycloak:
@@ -49,7 +59,7 @@ management:
   endpoint:
     health:
       probes:
-        enabled: true         
+        enabled: true					
 #  cloud:
 #    consul:
 #      host: ${CONSUL_HOST:localhost}
@@ -68,10 +78,10 @@ keycloak:
   realm: ${KEYCLOAK_REALM:restaurant-ktv-platform}
   admin:
     client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:user-service}
-    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:Ea0sBEuJkJSAt34JIIOYrXffbQEbSRSB}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:dvCOJLppnL9fFD7sGKdHk4fO7jTMPaQY}
   login:
     client-id: ${KEYCLOAK_LOGIN_CLIENT_ID:user-login}
-    client-secret: ${KEYCLOAK_LOGIN_CLIENT_SECRET:xUGbftWyuhAmlNciURkaWVO13sAl8GfT}
+    client-secret: ${KEYCLOAK_LOGIN_CLIENT_SECRET:gsifWhcQNoIgdEDuQopjR1hiIxxTavlB}
 
 #platform:
 #  clients:
@@ -84,13 +94,20 @@ keycloak:
 #      root-path: /api/v1/business-owners
 
 platform:
+  kafka:
+    registration-topics:
+      enabled: true
+  outbox:
+    relay:
+      enabled: true
+      poll-interval-ms: 1000
   clients:
     access-control:
       base-url: ${ACCESS_CONTROL_SERVICE_URL:http://access-control-service}
-      root-path: /api/v1/access-control     
+      root-path: /api/v1/access-control			
     property-owner:
       base-url: ${PROPERTY_OWNER_SERVICE_URL:http://property-owner-service}
-      root-path: /api/v1/property-owners      
+      root-path: /api/v1/property-owners			
 
 logging:
   level:

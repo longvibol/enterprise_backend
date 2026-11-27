@@ -1,0 +1,3 @@
++ Outbox : is the parttern architiecture វាដូចជា Progress មួយចឹង វាចាំ ធ្វើការ Recorde ពេលមានអីផ្ញើរមក វាពិនិត្យមើល Progree វាបើវា នៅ Pending វានឹងប្រាប់ទៅ kafka អោយធ្វើការត ។ ពេលវាធ្វើការចប់ហើយ វានឹងដាក់ថា Publish ចឹងវាលែងធ្វើការទៀតហើយ។​
+
++ 
