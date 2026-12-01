@@ -9,7 +9,10 @@ from the recomment we use three instance of kafka :   kafka-1,2,3 ហើយវ�
 then we have ui to look at it :"  kafka-ui: " 
 
 - យើងប្រើប្រាស់ series new : they don't no use zoone keeper : kras mood 
-- 
+
+
+
+==> We user message broker = Kafka 
 
 
 

@@ -31,7 +31,7 @@ spring:
           user-service-provisioning:
             provider: provisioning-keycloak
             client-id: ${PROVISIONING_CLIENT_ID:user-service-provisioning}
-            client-secret: ${PROVISIONING_CLIENT_SECRET:swOEo6mgGZ0W1eyHfjOzZRKZeCXVQtyb}
+            client-secret: ${PROVISIONING_CLIENT_SECRET:CCgs0Y7QuvT58N6I2v6e0fHtUDNLm9ld}
             authorization-grant-type: client_credentials
         provider:
           provisioning-keycloak:
@@ -78,10 +78,10 @@ keycloak:
   realm: ${KEYCLOAK_REALM:restaurant-ktv-platform}
   admin:
     client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:user-service}
-    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:dvCOJLppnL9fFD7sGKdHk4fO7jTMPaQY}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:Ea0sBEuJkJSAt34JIIOYrXffbQEbSRSB}
   login:
     client-id: ${KEYCLOAK_LOGIN_CLIENT_ID:user-login}
-    client-secret: ${KEYCLOAK_LOGIN_CLIENT_SECRET:gsifWhcQNoIgdEDuQopjR1hiIxxTavlB}
+    client-secret: ${KEYCLOAK_LOGIN_CLIENT_SECRET:xUGbftWyuhAmlNciURkaWVO13sAl8GfT}
 
 #platform:
 #  clients:
