@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import com.pisethjavaschool.platform.common.audit.CurrentAuditorProvider;
 import com.pisethjavaschool.platform.security.CurrentUserReader;
 import com.pisethjavaschool.platform.security.audit.SecurityCurrentAuditorProvider;
+
 /*
 @AutoConfiguration(afterName = "com.pisethjavaschool.platform.user.client.config.PlatformUserClientConfiguration")
 public class CurrentUserReaderConfiguration {
@@ -28,15 +29,15 @@ public class CurrentUserReaderConfiguration {
 */
 @AutoConfiguration
 public class CurrentUserReaderConfiguration {
-    @Bean
-    @ConditionalOnMissingBean(CurrentAuditorProvider.class)
-    public CurrentAuditorProvider securityCurrentAuditorProvider() {
-        return new SecurityCurrentAuditorProvider();
-    }
+	@Bean
+	@ConditionalOnMissingBean(CurrentAuditorProvider.class)
+	public CurrentAuditorProvider securityCurrentAuditorProvider() {
+		return new SecurityCurrentAuditorProvider();
+	}
 
-    @Bean
-    @ConditionalOnMissingBean(CurrentUserReader.class)
-    public CurrentUserReader currentUserReader(CurrentAuditorProvider currentAuditorProvider) {
-        return new CurrentUserReader(currentAuditorProvider);
-    }
+	@Bean
+	@ConditionalOnMissingBean(CurrentUserReader.class)
+	public CurrentUserReader currentUserReader(CurrentAuditorProvider currentAuditorProvider) {
+		return new CurrentUserReader(currentAuditorProvider);
+	}
 }
